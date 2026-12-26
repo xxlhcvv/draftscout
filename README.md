@@ -9,6 +9,13 @@ get a 3-champion ban shortlist with evidence, an explicit abstention when the
 sample is too thin, and a removal-effect panel showing how the opponent's
 ban distribution shifts if you ban a champion first.
 
+**Live synthetic demo:** https://xxlhcvv.github.io/draftscout/ (synthetic data;
+real results are aggregate-only, see the backtest table below)
+
+**Demo video (2:48):** https://youtu.be/DWVJMQj_R-4
+
+**Devpost:** Cloud9 x JetBrains Hackathon, Category 2 (LoL)
+
 ## Evaluation (pre-registered)
 
 Primary headline: 3-champion shortlist coverage + abstention rate.
