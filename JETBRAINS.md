@@ -3,7 +3,9 @@
 PyCharm (with AI Assistant / Junie) is the primary IDE for this project.
 Concrete, checkable artifacts in this repo:
 
-- `.run/backtest.run.xml` and `.run/pipeline.run.xml` — shared PyCharm run
+- `.run/backtest.run.xml`, `.run/pipeline.run.xml` and `.run/scout.run.xml`
+  (the Scout configuration runs `src/scout.py --demo` and prints the
+  scouting card in the IDE run console) — shared PyCharm run
   configurations. Open the project and both appear in the run dropdown;
   `pipeline` reads `STL_DATA_DIR`, `backtest` reproduces the headline table.
 - `requirements.txt` — PyCharm's "create virtual environment from

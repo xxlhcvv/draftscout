@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftScout — predict their next ban</title>
+<style>
+  :root { --bg:#faf7f2; --card:#fff; --ink:#1f2430; --muted:#6b7280; --accent:#e86a17; --line:#e7e0d4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0; font-size:30px; }
+  .tagline { color:var(--muted); margin-top:6px; max-width:720px; }
+  .badge { display:inline-block; background:#fff3e6; color:var(--accent); border:1px solid #f3c9a5;
+           border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; }
+  main { display:grid; grid-template-columns:300px 1fr; gap:18px; padding:20px 32px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
+  select { width:100%; padding:10px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  .inferred { color:var(--muted); font-size:13px; margin-top:12px; line-height:1.7; }
+  h2 { margin:0 0 12px; font-size:18px; }
+  .shortlist { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .pick { border:2px solid var(--accent); border-radius:12px; padding:14px; text-align:center; }
+  .pick .name { font-size:20px; font-weight:700; }
+  .pick .evidence { color:var(--muted); font-size:13px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; }
+  .abstain { background:#fff8ec; border:1px dashed #e0a458; border-radius:12px; padding:16px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:9px 16px;
+           font-size:14px; cursor:pointer; margin-right:8px; }
+  button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  footer { padding:0 32px 32px; color:var(--muted); font-size:12.5px; line-height:1.7; }
+  .stack { display:grid; gap:18px; }
+  @media print { header .badge, .noprint { display:none; } main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>DraftScout <span class="badge" id="dataBadge">SYNTHETIC DATA — real results are aggregate-only; see the backtest table in README</span></h1>
+  <p class="tagline">We don't predict the game. We predict their next ban — and we show you
+  who they turn to instead.</p>
+</header>
+<main>
+  <section class="card noprint">
+    <label for="opponent">Opponent (the only input)</label>
+    <select id="opponent"></select>
+    <div class="inferred" id="inferred"></div>
+    <p style="margin-top:16px">
+      <button onclick="window.print()">Print one-page brief</button>
+    </p>
+  </section>
+  <div class="stack">
+    <section class="card" id="briefCard">
+      <h2>Ban shortlist — handle these 3 first</h2>
+      <div id="brief"></div>
+    </section>
+    <section class="card">
+      <h2>Opponent ban history</h2>
+      <div id="history"></div>
+    </section>
+    <section class="card noprint">
+      <h2>Removal effect</h2>
+      <p style="color:var(--muted);font-size:13.5px">If we ban one of these first, how does their
+      next-ban distribution shift? This is observed co-occurrence renormalized over the
+      remaining pool — not a causal claim.</p>
+      <div id="removalButtons"></div>
+      <div id="removalResult" style="margin-top:12px"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  Ban: a champion removed from the draft before picks. Pick: a champion chosen to play.
+  Blue/red side: which team bans and picks first. DraftScout gives a priority ranking,
+  not win probabilities. When the sample is too thin, it abstains instead of guessing.
+</footer>
+<script>
+let DATA = null;
+async function load() {
+  DATA = await (await fetch("demo.json")).json();
+  const sel = document.getElementById("opponent");
+  DATA.teams.forEach((t, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = t.name;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => render(DATA.teams[sel.value]);
+  render(DATA.teams[0]);
+}
+function render(team) {
+  document.getElementById("inferred").innerHTML =
+    `Tier ${team.tier} · ${team.games} games on record<br>` +
+    `Patch, side and format are inferred automatically.`;
+  const brief = document.getElementById("brief");
+  const history = document.getElementById("history");
+  const buttons = document.getElementById("removalButtons");
+  document.getElementById("removalResult").innerHTML = "";
+  if (team.abstain) {
+    brief.innerHTML = `<div class="abstain"><strong>Insufficient evidence — ${team.games} games.</strong><br>
+      We don't give a number when the sample can't support one.</div>`;
+    history.innerHTML = "<p style='color:var(--muted)'>No reliable history yet.</p>";
+    buttons.innerHTML = "";
+    return;
+  }
+  brief.innerHTML = `<div class="shortlist">` + team.shortlist.map(s =>
+    `<div class="pick"><div class="name">${s.champion}</div>
+     <div class="evidence">banned in ${s.bans} of ${s.evidence_games} games</div></div>`).join("") + `</div>`;
+  history.innerHTML = `<table><tr><th>Champion</th><th>Bans</th><th>n (team games)</th></tr>` +
+    team.top_bans.map(b => `<tr><td>${b.champion}</td><td>${b.count}</td><td>${team.games}</td></tr>`).join("") +
+    `</table>`;
+  buttons.innerHTML = team.shortlist.map(s =>
+    `<button class="secondary" onclick="removal('${s.champion.replace(/'/g, "\\'")}')">Ban ${s.champion} first</button>`).join("");
+  window._team = team;
+}
+function removal(champion) {
+  const team = window._team;
+  const rest = team.top_bans.filter(b => b.champion !== champion);
+  const total = rest.reduce((a, b) => a + b.count, 0) || 1;
+  document.getElementById("removalResult").innerHTML =
+    `<p>After removing <strong>${champion}</strong>, their next ban shifts toward:</p>` +
+    `<table><tr><th>Champion</th><th>Share of remaining ban pool</th></tr>` +
+    rest.slice(0, 4).map(b =>
+      `<tr><td>${b.champion}</td><td>${Math.round(100 * b.count / total)}%</td></tr>`).join("") +
+    `</table>`;
+}
+load();
+</script>
+</body>
+</html>
