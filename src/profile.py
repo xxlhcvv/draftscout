@@ -24,14 +24,23 @@ def synthetic_demo(seed: int = 7) -> dict:
     for idx, tier in enumerate(["S", "A", "A", "B", "B", "C"]):
         pool = CHAMPION_BUCKETS["S"] + CHAMPION_BUCKETS["A"] + CHAMPION_BUCKETS["B"]
         bans = rng.sample(pool, 8)
+        games = rng.randint(18, 64)
+        # One coherent count per champion: the shortlist evidence and the
+        # history table must tell the same story.
+        counts = sorted(
+            ({"champion": c, "count": rng.randint(2, max(3, games // 2))}
+             for c in bans[:5]),
+            key=lambda b: -b["count"],
+        )
         teams.append({
             "name": f"Synthetic Team {chr(65 + idx)}",
             "tier": tier,
-            "games": rng.randint(18, 64),
-            "top_bans": [{"champion": c, "count": rng.randint(2, 14)} for c in bans[:5]],
+            "games": games,
+            "top_bans": counts,
             "shortlist": [
-                {"champion": c, "evidence_games": rng.randint(6, 30),
-                 "note": "synthetic evidence"} for c in bans[:3]
+                {"champion": b["champion"], "bans": b["count"],
+                 "evidence_games": games, "note": "synthetic evidence"}
+                for b in counts[:3]
             ],
             "abstain": False,
         })

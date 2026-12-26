@@ -103,7 +103,7 @@ function render(team) {
   }
   brief.innerHTML = `<div class="shortlist">` + team.shortlist.map(s =>
     `<div class="pick"><div class="name">${s.champion}</div>
-     <div class="evidence">evidence: n=${s.evidence_games} games</div></div>`).join("") + `</div>`;
+     <div class="evidence">banned in ${s.bans} of ${s.evidence_games} games</div></div>`).join("") + `</div>`;
   history.innerHTML = `<table><tr><th>Champion</th><th>Bans</th><th>n (team games)</th></tr>` +
     team.top_bans.map(b => `<tr><td>${b.champion}</td><td>${b.count}</td><td>${team.games}</td></tr>`).join("") +
     `</table>`;
