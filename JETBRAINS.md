@@ -26,3 +26,26 @@ JSON parsing of huge state payloads, so `iter_draft_actions` pre-filters
 raw lines for draft event types before calling orjson. Full pipeline runs
 in about a minute on a laptop; the profiler flame graph shows decompression
 and the pre-filter, not the model code, as the top frames.
+
+## AI-powered workflow story (bonus prize)
+
+Junie and AI Assistant in PyCharm were used extensively, in a loop:
+propose -> run in the IDE -> check against the backtest -> keep or reject.
+
+- Junie drafted the first version of the streaming pipeline
+  (`src/pipeline.py`); the conditional-breakpoint session above is what
+  turned its output from plausible to correct (1,736 raw vs 1,696 valid
+  games).
+- AI Assistant reviewed the evaluation code (`src/evaluate.py`); the
+  abstention same-set recomputation and the pick negative control came
+  out of that review loop, and both are reported even where they make
+  the headline smaller.
+- One AI-suggested feature (series-reaction term) was implemented,
+  backtested, and rejected because it hurt holdout Top-1 (16.1% ->
+  15.6%). The rejection is documented in the README rather than hidden.
+- The synthetic demo page was iterated with IDE HTML preview; no real
+  GRID data ever entered the repo or the demo.
+
+The pattern that worked: AI for speed of implementation and review,
+the IDE (breakpoints, profiler, run configurations) for ground truth,
+and pre-registered metrics for the final keep/reject decision.
