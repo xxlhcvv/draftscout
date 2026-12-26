@@ -1,0 +1,283 @@
+{
+  "synthetic": true,
+  "teams": [
+    {
+      "name": "Synthetic Team A",
+      "tier": "S",
+      "games": 21,
+      "top_bans": [
+        {
+          "champion": "Kai'Sa",
+          "count": 10
+        },
+        {
+          "champion": "Orianna",
+          "count": 5
+        },
+        {
+          "champion": "Corki",
+          "count": 2
+        },
+        {
+          "champion": "Varus",
+          "count": 3
+        },
+        {
+          "champion": "Rumble",
+          "count": 8
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Kai'Sa",
+          "evidence_games": 19,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Orianna",
+          "evidence_games": 8,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Corki",
+          "evidence_games": 13,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team B",
+      "tier": "A",
+      "games": 55,
+      "top_bans": [
+        {
+          "champion": "Rumble",
+          "count": 8
+        },
+        {
+          "champion": "Rakan",
+          "count": 2
+        },
+        {
+          "champion": "Ambessa",
+          "count": 5
+        },
+        {
+          "champion": "Varus",
+          "count": 2
+        },
+        {
+          "champion": "Sejuani",
+          "count": 10
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Rumble",
+          "evidence_games": 10,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Rakan",
+          "evidence_games": 15,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Ambessa",
+          "evidence_games": 19,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team C",
+      "tier": "A",
+      "games": 54,
+      "top_bans": [
+        {
+          "champion": "Orianna",
+          "count": 12
+        },
+        {
+          "champion": "Rakan",
+          "count": 5
+        },
+        {
+          "champion": "Sejuani",
+          "count": 7
+        },
+        {
+          "champion": "Skarner",
+          "count": 3
+        },
+        {
+          "champion": "Yone",
+          "count": 10
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Orianna",
+          "evidence_games": 28,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Rakan",
+          "evidence_games": 8,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Sejuani",
+          "evidence_games": 24,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team D",
+      "tier": "B",
+      "games": 55,
+      "top_bans": [
+        {
+          "champion": "Varus",
+          "count": 9
+        },
+        {
+          "champion": "Viktor",
+          "count": 7
+        },
+        {
+          "champion": "Ashe",
+          "count": 6
+        },
+        {
+          "champion": "Jax",
+          "count": 5
+        },
+        {
+          "champion": "Rakan",
+          "count": 14
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Varus",
+          "evidence_games": 11,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Viktor",
+          "evidence_games": 28,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Ashe",
+          "evidence_games": 30,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team E",
+      "tier": "B",
+      "games": 46,
+      "top_bans": [
+        {
+          "champion": "Vi",
+          "count": 6
+        },
+        {
+          "champion": "Rumble",
+          "count": 11
+        },
+        {
+          "champion": "Skarner",
+          "count": 3
+        },
+        {
+          "champion": "Yone",
+          "count": 3
+        },
+        {
+          "champion": "Leona",
+          "count": 10
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Vi",
+          "evidence_games": 19,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Rumble",
+          "evidence_games": 11,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Skarner",
+          "evidence_games": 30,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team F",
+      "tier": "C",
+      "games": 62,
+      "top_bans": [
+        {
+          "champion": "Kai'Sa",
+          "count": 7
+        },
+        {
+          "champion": "Orianna",
+          "count": 11
+        },
+        {
+          "champion": "Jax",
+          "count": 9
+        },
+        {
+          "champion": "Ambessa",
+          "count": 11
+        },
+        {
+          "champion": "Varus",
+          "count": 14
+        }
+      ],
+      "shortlist": [
+        {
+          "champion": "Kai'Sa",
+          "evidence_games": 20,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Orianna",
+          "evidence_games": 8,
+          "note": "synthetic evidence"
+        },
+        {
+          "champion": "Jax",
+          "evidence_games": 8,
+          "note": "synthetic evidence"
+        }
+      ],
+      "abstain": false
+    },
+    {
+      "name": "Synthetic Team G",
+      "tier": "C",
+      "games": 3,
+      "top_bans": [],
+      "shortlist": [],
+      "abstain": true
+    }
+  ]
+}

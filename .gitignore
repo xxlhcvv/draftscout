@@ -1,0 +1,6 @@
+data/
+*.db
+*.zst
+*.jsonl
+__pycache__/
+.env
