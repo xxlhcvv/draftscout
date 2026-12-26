@@ -91,3 +91,73 @@ weight-selection half (Top-3 42.6% -> 43.8%) with a smaller gain on the
 held-out half; series-reaction features hurt and are kept only as a reported
 negative ablation. Later patches are harder to predict than early ones
 (Top-1 drops for every method), which is reported rather than hidden.
+
+## How it works
+
+The workflow is deliberately one input: pick the opponent. Everything else
+(patch, side, format) is inferred from the data on record.
+
+1. **Ingest** (`src/pipeline.py`): streams the GRID starter event files
+   (`.jsonl.zst`, one per series), pre-filters draft lines before parsing,
+   and extracts the ordered ban/pick sequence per game into a local SQLite
+   database. It handles a real data quirk: some series replay a game
+   session, which shows up as a champion appearing twice in one draft; the
+   pipeline detects the repeated champion and restarts that game instead of
+   double-counting it. Result on the starter set: 745 series, 1,736 games,
+   34,696 draft actions, 1,696 games with a valid session and patch.
+2. **Score** (`src/backtest.py`, `src/profile.py`): each champion gets an
+   additive score from patch presence (exponentially decayed, half-life 300
+   games), a blue/red side interaction, and the opponent's own ban rate
+   shrunk toward the global rate (empirical-Bayes, k=8). The mix is
+   0.55 baseline / 0.45 team layer. Shrinkage is the point: a team with
+   20 games on record should not outvote the patch meta.
+3. **Shortlist + abstain**: the coach sees three names with evidence
+   ("banned in X of Y games"), not a probability soup. If the opponent has
+   fewer than 5 games on record, the tool abstains explicitly instead of
+   printing a number it cannot support (1.3% of predictions).
+4. **Removal effect**: if you ban one of their targets first, the panel
+   shows how their historical ban distribution shifts to the next options.
+   This is observational co-occurrence from past drafts, not a causal claim,
+   and the UI says so.
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `src/pipeline.py` | GRID event stream -> local SQLite (draft actions, games, rosters) |
+| `src/backtest.py` | Rolling-origin evaluation: B0/B1/B3 baselines vs model |
+| `src/evaluate.py` | Formal checks: time folds, abstention, pick control, OP-strip, power |
+| `src/model_v2.py` | Player-pool comfort + series-reaction ablation (reported, mostly negative) |
+| `src/profile.py` | Opponent profile + synthetic demo data generator |
+| `src/scout.py` | CLI scouting card (`--demo` synthetic, `--opponent <team_id>` local real data) |
+| `web/` | Static front end (synthetic demo data only) |
+| `docs/` | GitHub Pages copy of the synthetic demo |
+| `.run/` | Shared PyCharm run configurations (pipeline / backtest / scout) |
+| `tests/` | Pipeline unit tests |
+| `JETBRAINS.md` | How PyCharm, Junie and AI Assistant were used, incl. the conditional-breakpoint bug hunt |
+| `DATA_PROVENANCE.md` | Restricted-data handling rules |
+
+## Data and compliance
+
+Built on the official GRID starter dataset for this hackathon (LEC, LCK,
+LTA, LCS; 2025-2026 seasons). The data is used locally only: it is never
+committed to this repository (including derived databases and caches),
+never uploaded or mirrored. The code references it by path via
+`STL_DATA_DIR`. Public artifacts contain only aggregate metrics and a
+synthetic demo generated from coarse global frequencies; no team-level or
+player-level real data is published. See DATA_PROVENANCE.md.
+
+## Limitations
+
+- Ban prediction only. The same model has no edge on picks (pre-registered
+  negative control), and we do not claim otherwise.
+- Later patches are harder: Top-1 drops from ~0.21 early to ~0.16 late for
+  every method, including ours.
+- Region is not a feature; B1 is patch presence only.
+- The removal-effect panel is observational, not causal.
+- No coach has validated the shortlist format yet; that is the next step,
+  ahead of any model tuning.
+
+## License
+
+MIT. Not affiliated with Riot Games, Cloud9, JetBrains or GRID.
